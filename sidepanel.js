@@ -106,10 +106,10 @@
         if (message.forSnippet) {
           $('#tab-research-btn')?.click(); // Auto switch tab
           const header = document.querySelector('#ai-header h2');
-          if (header) header.innerHTML = `<span class="card-icon">🔍</span> Custom Text Analysis`;
+          if (header) header.innerHTML = `<span class="card-icon">🔍</span> Expert Deep Dive`;
         } else {
           const header = document.querySelector('#ai-header h2');
-          if (header) header.innerHTML = `<span class="card-icon">🤖</span> AI Summary`;
+          if (header) header.innerHTML = `<span class="card-icon">🤖</span> Expert Analysis`;
         }
         aiTrigger.classList.add('hidden');
         aiResults.classList.add('hidden');
@@ -122,7 +122,7 @@
           
           if (message.forSnippet) {
             const header = document.querySelector('#ai-header h2');
-            if (header) header.innerHTML = `<span class="card-icon">🔍</span> Custom Text Analysis`;
+            if (header) header.innerHTML = `<span class="card-icon">🔍</span> Expert Deep Dive`;
             
             // Add quote block at top
             const textRef = document.createElement('div');
@@ -131,7 +131,7 @@
             aiResults.insertBefore(textRef, aiResults.firstChild);
           } else {
             const header = document.querySelector('#ai-header h2');
-            if (header) header.innerHTML = `<span class="card-icon">🤖</span> AI Summary`;
+            if (header) header.innerHTML = `<span class="card-icon">🤖</span> Expert Analysis`;
           }
         } else if (message.results && message.results.error) {
           aiTrigger.classList.remove('hidden');
@@ -449,7 +449,7 @@
     if (result.summary) {
       html += `
         <div class="ai-summary-block">
-          <div class="ai-label">Summary</div>
+          <div class="ai-label">🧠 Expert Insights</div>
           <div class="ai-summary-text">${escapeHtml(result.summary)}</div>
         </div>`;
     }
