@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Lens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header-left">
+      <div class="logo-icon">🔍</div>
+      <h1 class="logo-text">Focus Lens</h1>
+    </div>
+    <div class="header-right" style="display:flex;gap:4px;">
+      <button class="icon-btn" id="theme-toggle-btn" title="Toggle Theme" aria-label="Toggle Theme">🌙</button>
+      <button class="icon-btn" id="settings-btn" title="Settings" aria-label="Open Settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Tab Navigation -->
+  <nav class="tab-nav" id="tab-nav">
+    <button class="tab-btn active" data-tab="research" id="tab-research-btn">
+      <span class="tab-icon">🧪</span>Research
+    </button>
+    <button class="tab-btn" data-tab="journal" id="tab-journal-btn">
+      <span class="tab-icon">📓</span>Journal
+      <span class="tab-badge" id="journal-badge" style="display:none">0</span>
+    </button>
+  </nav>
+
+  <!-- Research Tab -->
+  <main class="tab-content active" id="tab-research">
+    <!-- Status bar -->
+    <div class="status-bar" id="status-bar">
+      <div class="status-dot analyzing" id="status-dot"></div>
+      <span class="status-text" id="status-text">Waiting for page...</span>
+    </div>
+
+
+    <!-- Rabbit Hole Score -->
+    <section class="card rabbit-hole-card" id="rabbit-hole-section">
+      <div class="card-header">
+        <h2 class="card-title"><span class="card-icon">🎯</span> Rabbit Hole Score</h2>
+      </div>
+      <div class="rabbit-hole-content" id="rabbit-hole-content">
+        <div class="skeleton skeleton-bar"></div>
+        <div class="skeleton skeleton-text"></div>
+      </div>
+    </section>
+
+    <!-- Key Terms -->
+    <section class="card" id="key-terms-section">
+      <div class="card-header" id="key-terms-header">
+        <h2 class="card-title"><span class="card-icon">📖</span> Key Terms</h2>
+        <span class="card-count" id="key-terms-count"></span>
+      </div>
+      <div class="card-body" id="key-terms-body">
+        <div class="skeleton skeleton-text"></div>
+        <div class="skeleton skeleton-text short"></div>
+        <div class="skeleton skeleton-text"></div>
+      </div>
+    </section>
+
+
+    <!-- AI Summary (Optional) -->
+    <section class="card ai-card" id="ai-section">
+      <div class="card-header" id="ai-header">
+        <h2 class="card-title"><span class="card-icon">🤖</span> AI Summary</h2>
+        <span class="ai-badge" id="ai-badge">Optional</span>
+      </div>
+      <div class="card-body" id="ai-body">
+        <div class="ai-setup" id="ai-setup">
+          <p class="ai-setup-text">Add your API key in Settings to enable AI-powered summaries and sentiment analysis.</p>
+          <button class="btn btn-primary btn-sm" id="ai-setup-btn">🔑 Configure AI</button>
+        </div>
+        <div class="ai-results hidden" id="ai-results">
+          <!-- Filled dynamically -->
+        </div>
+        <div class="ai-trigger hidden" id="ai-trigger">
+          <button class="btn btn-accent btn-sm" id="ai-analyze-btn">✨ Get AI Analysis</button>
+        </div>
+        <div class="ai-loading hidden" id="ai-loading">
+          <div class="spinner"></div>
+          <span>Analyzing with AI...</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Journal Tab -->
+  <main class="tab-content" id="tab-journal">
+    <div class="journal-toolbar" id="journal-toolbar">
+      <div class="search-box">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" class="search-input" id="journal-search" placeholder="Search clips..." autocomplete="off">
+      </div>
+      <div class="tag-filter-row" id="tag-filter-row">
+        <!-- Tag pills populated dynamically -->
+      </div>
+    </div>
+
+    <div class="journal-content" id="journal-content">
+      <div class="empty-state" id="journal-empty">
+        <div class="empty-icon">📌</div>
+        <h3>No clips saved yet</h3>
+        <p>Select text on any page, right-click, and choose<br>"📌 Save to Focus Lens Journal"</p>
+      </div>
+    </div>
+
+    <div class="journal-footer" id="journal-footer">
+      <button class="btn btn-ghost btn-sm" id="export-btn">📥 Export JSON</button>
+      <span class="clip-count" id="clip-count">0 clips</span>
+    </div>
+  </main>
+
+  <!-- Settings Panel (Overlay) -->
+  <div class="settings-overlay hidden" id="settings-overlay">
+    <div class="settings-panel" id="settings-panel">
+      <div class="settings-header">
+        <h2>⚙️ Settings</h2>
+        <button class="icon-btn" id="settings-close-btn" aria-label="Close Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-body">
+        <div class="settings-section">
+          <h3 class="settings-section-title">🤖 AI Integration</h3>
+          <p class="settings-desc">Optionally add your API key for AI-powered page summaries and sentiment analysis. Your key is stored locally on your device.</p>
+
+          <div class="form-group">
+            <label class="form-label">Provider</label>
+            <div class="provider-cards" id="provider-cards">
+              <button class="provider-card" data-provider="gemini" id="provider-gemini">
+                <span class="provider-name">Google Gemini</span>
+              </button>
+              <button class="provider-card" data-provider="nvidia" id="provider-nvidia">
+                <span class="provider-name">NVIDIA NIM</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group" id="api-key-group" style="display:none">
+            <label class="form-label" for="api-key-input">API Key</label>
+            <div class="input-row">
+              <input type="password" class="form-input" id="api-key-input" placeholder="Paste your API key...">
+              <button class="btn btn-ghost btn-sm" id="toggle-key-visibility" title="Show/hide key">👁️</button>
+            </div>
+            <div class="key-actions">
+              <button class="btn btn-primary btn-sm" id="test-key-btn">🔌 Test Connection</button>
+              <button class="btn btn-success btn-sm" id="save-key-btn" disabled>💾 Save Key</button>
+            </div>
+            <div class="test-result hidden" id="test-result"></div>
+          </div>
+
+          <div class="current-config hidden" id="current-config">
+            <div class="config-info">
+              <span class="config-provider" id="config-provider"></span>
+              <span class="config-key" id="config-key">••••••••</span>
+            </div>
+            <button class="btn btn-danger btn-sm" id="delete-key-btn">🗑️ Remove Key</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3 class="settings-section-title">📊 Data</h3>
+          <div class="data-actions">
+            <button class="btn btn-ghost btn-sm" id="clear-cache-btn">🧹 Clear API Cache</button>
+            <button class="btn btn-ghost btn-sm" id="export-settings-btn">📥 Export Journal</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

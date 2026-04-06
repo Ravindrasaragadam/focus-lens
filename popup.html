@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus Lens</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <div class="popup-logo">
+        <span class="popup-logo-icon">🔍</span>
+        <span class="popup-logo-text">Focus Lens</span>
+      </div>
+      <span class="version">v1.0</span>
+    </div>
+
+    <div class="popup-body">
+      <div class="popup-status" id="popup-status">
+        <div class="popup-status-dot" id="popup-status-dot"></div>
+        <span class="popup-status-text" id="popup-status-text">Ready</span>
+      </div>
+
+      <div class="popup-stats" id="popup-stats">
+        <div class="stat-item" id="clips-stat-btn" style="cursor: pointer; transition: all 0.2s;" title="Open Journal" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+          <span class="stat-value" id="stat-clips">0</span>
+          <span class="stat-label">Clips Saved</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-value" id="stat-ai">—</span>
+          <span class="stat-label">AI Status</span>
+        </div>
+      </div>
+
+      <button class="popup-btn popup-btn-primary" id="open-panel-btn">
+        <span>📋</span> Open Side Panel
+      </button>
+
+      <button class="popup-btn popup-btn-secondary" id="reanalyze-btn">
+        <span>🔄</span> Re-analyze Page
+      </button>
+    </div>
+
+    <div class="popup-footer">
+      <span class="popup-footer-text">Select text → Right-click → Save to Journal</span>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
