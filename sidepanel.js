@@ -164,6 +164,7 @@
   // ─── NEW: Handle page change — clear everything ────────
 
   function handleNewPageStarted(url, title) {
+    const isSameUrl = (url === currentUrl);
     currentUrl = url || '';
 
     // Update status
@@ -171,7 +172,7 @@
     const host = url ? (() => { try { return new URL(url).hostname; } catch { return url; } })() : '';
     statusText.textContent = `Analyzing: ${host}...`;
 
-    // Show loading skeletons — clear old data
+    // Always reset Keywords/RabbitHole for fresh scroll/load data
     rabbitHoleContent.innerHTML = `
       <div class="skeleton skeleton-bar"></div>
       <div class="skeleton skeleton-text"></div>
@@ -183,10 +184,16 @@
     `;
     keyTermsCount.textContent = '';
 
-    // RESET AI results — force user to re-trigger for new page
-    aiResults.classList.add('hidden');
-    aiLoading.classList.add('hidden');
-    checkAIConfig(); // Show trigger button if configured
+    // ONLY reset AI results if the URL is actually different
+    if (!isSameUrl) {
+      aiResults.classList.add('hidden');
+      aiLoading.classList.add('hidden');
+      checkAIConfig(); // Show trigger button if configured
+      
+      // Reset to original title
+      const header = document.querySelector('#ai-header h2');
+      if (header) header.innerHTML = `<span class="card-icon">🤖</span> Expert Analysis`;
+    }
   }
 
   // ─── Handle progressive partial results ────────────────

@@ -199,7 +199,6 @@
     lastSentUrl = currentUrl;
 
     const fullText = extractPageText();
-    const viewportText = getViewportText();
     const headings = extractHeadings();
     const metrics = analyzePageMetrics();
     const structured = extractStructuredData();
@@ -209,7 +208,7 @@
       data: {
         url: currentUrl,
         title: document.title,
-        text: viewportText.length > 50 ? viewportText : fullText, // Prefer viewport for keywords
+        text: fullText, // Always use full page context for complete analysis
         fullText: fullText, // Full text for AI context
         headings,
         metrics,
@@ -219,54 +218,18 @@
     }).catch(() => {});
   }
 
-  // ─── Scroll-based dynamic updates ───
-
-  function onScroll() {
-    clearTimeout(scrollUpdateTimer);
-    scrollUpdateTimer = setTimeout(() => {
-      const scrollDiff = Math.abs(window.scrollY - lastAIUpdateScrollY);
-      const shouldAutoTriggerAI = scrollDiff > window.innerHeight * 0.5;
-      
-      if (shouldAutoTriggerAI) {
-        lastAIUpdateScrollY = window.scrollY;
-      }
-      // Re-analyze entirely based on new viewport position
-      analyzePage(true, shouldAutoTriggerAI);
-    }, 1000); // 1s Debounce
-  }
-
-  function getViewportText() {
-    // Specifically target semantic elements likely to contain readable text
-    const tags = document.querySelectorAll('p, h1, h2, h3, h4, li, blockquote, figure, article');
-    const texts = [];
-    const vh = window.innerHeight;
-    
-    // Look for text in the current viewport (+/- half screen for buffer)
-    for (const el of tags) {
-      const rect = el.getBoundingClientRect();
-      // Expanded viewport bound to capture text cleanly
-      if (rect.top >= -vh * 0.5 && rect.bottom <= vh * 1.5) {
-        const t = (el.innerText || el.textContent || '').trim();
-        if (t.length > 20) {
-          texts.push(t);
-        }
-      }
-    }
-    // Deduplicate array content since nested elements might duplicate text
-    return [...new Set(texts)].join('\n');
-  }
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-
   // ─── Auto DOM Update Tracking ────────────────────────────
   
-  const observer = new MutationObserver(() => {
+  const observer = new MutationObserver((mutations) => {
+    // Only re-trigger if significant new content is added (e.g. infinite scroll)
+    const significantChange = mutations.some(m => m.addedNodes.length > 5);
+    if (!significantChange) return;
+
     clearTimeout(domChangeTimer);
     domChangeTimer = setTimeout(() => {
       analyzePage(true, false);
-    }, 2000); // Wait for DOM to settle
+    }, 1000);
   });
-  
   observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 
   // ─── Message Listener ───────────────────────────────────

@@ -12,6 +12,7 @@ let analysisResults = null;
 let isAnalyzing = false;
 let currentAnalysisId = 0;  // Incremented on each new analysis to cancel stale ones
 let lastAnalyzedUrl = '';
+const activeAIUrls = new Set(); // Tracks URLs where user explicitly requested AI
 
 // ─── Context Menu Setup ─────────────────────────────────────
 
@@ -97,6 +98,10 @@ async function handleMessage(message, sender) {
       };
 
     case 'GET_AI_SUMMARY':
+      if (currentPageData && currentPageData.url) {
+        activeAIUrls.add(currentPageData.url); // Flag so auto-scrolling updates this
+      }
+      safeSend({ type: 'AI_SUMMARY_LOADING' });
       return handleAISummary();
     case 'AI_TEST_CONNECTION':
       return AIClient.testConnection(message.provider, message.apiKey);
@@ -190,20 +195,6 @@ async function handlePageAnalyzed(pageData) {
     if (thisAnalysisId === currentAnalysisId) {
       isAnalyzing = false;
       safeSend({ type: 'ANALYSIS_COMPLETE', results: analysisResults });
-      
-      // Auto-trigger AI if requested by a major viewport change
-      if (pageData.autoTriggerAI) {
-        AIClient.getAIConfig().then(conf => {
-          if (conf && conf.enabled && conf.apiKey) {
-            safeSend({ type: 'AI_SUMMARY_LOADING' });
-            handleAISummary().then(res => {
-              if (thisAnalysisId === currentAnalysisId) {
-                safeSend({ type: 'AI_SUMMARY_UPDATE', results: res });
-              }
-            });
-          }
-        }).catch(() => {});
-      }
     }
 
     return analysisResults;

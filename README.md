@@ -8,19 +8,20 @@ By utilizing local Natural Language Processing combined with modern Generative A
 
 ## 🚀 Key Features
 
-### 1. Dynamic Viewport Reactivity
-Focus Lens doesn't aggressively analyze the entire page and present stale, irrelevant data. As you scroll, it tracks the bounds of your active screen viewport. The side panel automatically recalculates Key Terms and AI Insights specifically tailored to what you are reading at that exact second. 
+### 1. Full-Page Contextual Analysis
+Focus Lens performs a comprehensive, single-pass scan of the entire webpage as soon as it loads. Unlike other extensions that might present stale data, Focus Lens captures the full breadth of the article—ensuring that **Key Terms**, **Rabbit Hole Scores**, and **Expert Analysis** reflect the complete document context, providing a perfectly stable research experience that doesn't "jump" as you scroll.
 
 ### 2. Multi-Word Contextual Keywords
-The core TF-IDF engine runs locally within the extension to extract single words, bigrams, and trigrams (e.g., "artificial intelligence", "police station"). Unlike generic extractors that pull ambiguous unigrams (like "station"), our custom extraction scores phrase groupings heavily so that functional page labels naturally bubble to the top.
+The core TF-IDF engine runs locally within the extension to extract single words, bigrams, and trigrams (e.g., "Sameer Rizvi", "Orange Cap"). Our custom extraction engine prioritizes Proper Nouns and entity phrases, ensuring that functional page labels and key figures naturally bubble to the top of your research panel.
 
-### 3. AI-Powered Expert Companion & Targeted Snippet Research
-Bring your own Google Gemini or NVIDIA NIM API Key to unlock the full power of Focus Lens. By utilizing the extensive 1M+ token context windows of modern AI models, the extension passes the **entire un-truncated article context** for deep analysis, functioning as a domain expert rather than just a summarizer. 
-- 🧠 **Expert Insights**: Contextual breakdowns explaining public consensus, underlying implications, and answering what you are likely actively wondering about the text.
+### 3. AI-Powered Expert Companion & Persistent Research
+Bring your own Google Gemini or NVIDIA NIM API Key to unlock the full power of Focus Lens. By utilizing the extensive context windows of modern AI models, the extension passes the **entire article context** for deep analysis.
+- 🧠 **Expert Insights**: Contextual breakdowns explaining public consensus and underlying implications.
 - 💡 **Interesting Facts**: Hidden or complex details pulled directly from the text.
-- ⚡ **Controversies & Counter Arguments**: A devil's-advocate angle to whatever you are reading to prevent bias.
-- 📰 **Related Links & News**: Recommended exploration hooks and recent news topics explicitly related to the context. 
+- ⚡ **Controversies & Counter Arguments**: A balanced, objective angle to prevent bias.
+- 📰 **Related Links & News**: Recommended exploration hooks and recent news topics. 
 
+**Note**: AI research is triggered explicitly by the user and remains **persistent** for the duration of your reading session on that URL. Scrolling to new sections will update your local keywords, but your Expert Analysis results stay fixed for easy reference.
 **🔍 Targeted Expert Deep Dive**
 If you don't need a page summary but want to dissect a specific confusing sentence or name:
 1. Select the text anywhere on the page.
