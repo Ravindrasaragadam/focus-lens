@@ -14,13 +14,14 @@ Focus Lens doesn't aggressively analyze the entire page and present stale, irrel
 ### 2. Multi-Word Contextual Keywords
 The core TF-IDF engine runs locally within the extension to extract single words, bigrams, and trigrams (e.g., "artificial intelligence", "police station"). Unlike generic extractors that pull ambiguous unigrams (like "station"), our custom extraction scores phrase groupings heavily so that functional page labels naturally bubble to the top.
 
-### 3. AI-Powered Deep Dives & Targeted Snippet Research
-Bring your own Google Gemini or NVIDIA NIM API Key to unlock the full power of Focus Lens. By utilizing the extensive 1M+ token context windows of modern AI models, the extension passes the **entire un-truncated article context** for deep analysis, delivering:
-- 💡 **Interesting Facts**: Hidden or complex details pulled directly from the text
+### 3. AI-Powered Expert Companion & Targeted Snippet Research
+Bring your own Google Gemini or NVIDIA NIM API Key to unlock the full power of Focus Lens. By utilizing the extensive 1M+ token context windows of modern AI models, the extension passes the **entire un-truncated article context** for deep analysis, functioning as a domain expert rather than just a summarizer. 
+- 🧠 **Expert Insights**: Contextual breakdowns explaining public consensus, underlying implications, and answering what you are likely actively wondering about the text.
+- 💡 **Interesting Facts**: Hidden or complex details pulled directly from the text.
 - ⚡ **Controversies & Counter Arguments**: A devil's-advocate angle to whatever you are reading to prevent bias.
 - 📰 **Related Links & News**: Recommended exploration hooks and recent news topics explicitly related to the context. 
 
-**🔍 Targeted Text Context Analysis**
+**🔍 Targeted Expert Deep Dive**
 If you don't need a page summary but want to dissect a specific confusing sentence or name:
 1. Select the text anywhere on the page.
 2. Right-click and select **"🔍 Analyze with Focus Lens AI"**.
