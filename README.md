@@ -6,6 +6,11 @@ By utilizing local Natural Language Processing combined with modern Generative A
 
 ---
 
+## 📺 Walkthrough Video
+Watch Focus Lens in action: [Usage & Features Walkthrough](https://youtu.be/FeJR8-0y9v0)
+
+---
+
 ## 🚀 Key Features
 
 ### 1. Full-Page Contextual Analysis
